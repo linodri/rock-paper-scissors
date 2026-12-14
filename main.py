@@ -3,8 +3,10 @@ import random
 
 window = tk.Tk()
 window.title("Rock Paper Scissors SHOOT!")
-window.geometry("400x300")
+window.geometry("400x400")
 window.configure(bg="#1e1e2e")
+
+Result = tk.StringVar()
 
 title_label = tk.Label(
     window,
@@ -27,14 +29,15 @@ prompt_label.pack(pady=10)
 user_input = tk.Entry(window, font=("Arial", 14), justify="center")
 user_input.pack(pady=10)
 
-result_label = tk.Label(
+result_entry = tk.Entry(
     window,
-    text="",
+    textvariable=Result,
     font=("Arial", 12),
-    bg="#1e1e2e",
-    fg="white",
+    justify="center",
+    width=35,
+    state="readonly",
 )
-result_label.pack(pady=10)
+result_entry.pack(pady=10)
 
 options = ["rock", "paper", "scissors"]
 comp_pick = random.choice(options)
@@ -46,28 +49,46 @@ def play():
     comp_pick = random.choice(options)
 
     if user_pick not in options:
-        result_label.config(text="Please type rock, paper, or scissors")
+        Result.set("Please type rock, paper, or scissors")
     elif user_pick == comp_pick:
-        result_label.config(text=f"Computer chose {comp_pick}. It's a tie!")
+        Result.set(f"Computer chose {comp_pick}. It's a tie!")
     elif (
         (user_pick == "rock" and comp_pick == "scissors")
         or (user_pick == "paper" and comp_pick == "rock")
         or (user_pick == "scissors" and comp_pick == "paper")
     ):
-        result_label.config(text=f"Computer chose {comp_pick}. You win!")
+        Result.set(f"Computer chose {comp_pick}. You win!")
     else:
-        result_label.config(text=f"Computer chose {comp_pick}. You lose!")
+        Result.set(f"Computer chose {comp_pick}. You lose!")
 
 
 def Reset():
     global comp_pick
     user_input.delete(0, tk.END)
-    result_label.config(text="")
+    Result.set("")
     comp_pick = random.choice(options)
 
 
 def Exit():
     window.destroy()
 
+
+button_frame = tk.Frame(window, bg="#1e1e2e")
+button_frame.pack(pady=20)
+
+play_button = tk.Button(
+    button_frame, text="PLAY", font=("Arial", 12, "bold"), width=8, command=play
+)
+play_button.pack(side="left", padx=5)
+
+reset_button = tk.Button(
+    button_frame, text="RESET", font=("Arial", 12, "bold"), width=8, command=Reset
+)
+reset_button.pack(side="left", padx=5)
+
+exit_button = tk.Button(
+    button_frame, text="EXIT", font=("Arial", 12, "bold"), width=8, command=Exit
+)
+exit_button.pack(side="left", padx=5)
 
 window.mainloop()
